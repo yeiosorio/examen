@@ -1,0 +1,85 @@
+<div class="scrollable-content">
+  <div class="container  pt-3  gap-3">
+    <form [formGroup]="clientForm" (ngSubmit)="onSubmit()" class="gap-3">
+      <div class="row g-3">
+
+        <div class="form-group">
+          <label for="name">Name:</label>
+          <input type="text" class="form-control" [class.is-invalid]="clientForm.get('name')?.invalid && clientForm.get('name')?.touched" id="name" formControlName="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="firstName">First Name:</label>
+          <input type="text" class="form-control" [class.is-invalid]="clientForm.get('firstName')?.invalid && clientForm.get('firstName')?.touched" id="firstName" formControlName="firstName" required>
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Last Name:</label>
+          <input type="text" class="form-control" [class.is-invalid]="clientForm.get('lastName')?.invalid && clientForm.get('lastName')?.touched" id="lastName" formControlName="lastName" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone:</label>
+          <input type="tel" class="form-control" [class.is-invalid]="clientForm.get('phone')?.invalid && clientForm.get('phone')?.touched" id="phone" formControlName="phone" required>
+          @if (clientForm.get('phone')?.invalid && clientForm.get('phone')?.touched) {
+            <div class="text-danger">
+              Por favor, ingrese un número de teléfono válido.
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" class="form-control" [class.is-invalid]="clientForm.get('email')?.invalid && clientForm.get('email')?.touched" id="email" formControlName="email" required>
+          @if (clientForm.get('email')?.invalid && clientForm.get('email')?.touched) {
+            <div class="text-danger">
+              Por favor, ingrese un email válido.
+            </div>
+          }
+        </div>
+
+        <div class="col-4">
+          <button type="submit" class="btn btn-primary" [disabled]="clientForm.invalid">Save</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="container pt-3 table-clients">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Phone</th> 
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (clients.length > 0) {
+              @for (client of clients; track client.id) {
+                <tr>
+                  <td>{{ client?.id }}</td>
+                  <td>{{ client?.name }}</td>
+                  <td>{{ client?.firstName }}</td>
+                  <td>{{ client?.lastName }}</td>
+                  <td>{{ client?.phone }}</td>
+                  <td>{{ client?.email }}</td>
+                  <td>
+                    <button class="btn btn-sm btn-danger" (click)="deleteClient(client)">Delete</button>
+                  </td>
+                </tr>
+              }
+            } @else {
+              <tr>
+                <td colspan="7" class="text-center">No clients registered</td>
+              </tr>
+            }
+        </tbody>
+    </table>
+  </div>
+</div>
+

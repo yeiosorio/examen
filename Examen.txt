@@ -1,0 +1,9 @@
+1.	Al guardar el cliente que te mande un mensaje de que faltan campos en capturar (Se requiere todos los campos obligatorios).
+2.	Que marque en rojo los campos que te faltan en capturar.
+3.	Que limpie el formulario una vez guardado el cliente.
+4.	Agregar campo email.
+5.	Validar que el teléfono sea numérico.
+6.	Validar el formato del Email.
+7.	Agregar a la tabla la opción de eliminar clientes.
+8.	Agregar el componente de header a la pagina.
+9.	Agregar el componente de footer a la pagina.
